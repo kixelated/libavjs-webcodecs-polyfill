@@ -601,7 +601,10 @@ export interface AudioEncoderConfig {
         complexity?: number,
         packetlossperc?: number,
         useinbandfec?: boolean,
-        usedtx?: boolean
+        usedtx?: boolean,
+        application?: "voip" | "audio" | "lowdelay",
+        /** Accepted but ignored: FFmpeg's libopus wrapper has no such option. */
+        signal?: "auto" | "music" | "voice"
     },
 
     // FLAC-specific
