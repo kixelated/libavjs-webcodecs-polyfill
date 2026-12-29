@@ -255,6 +255,14 @@ export function encoder(
                         // We don't support the usedtx option
                         return null;
                     }
+                    if (typeof opus.application !== "undefined") {
+                        // libopus's names for these match WebCodecs's
+                        if (!["voip", "audio", "lowdelay"].includes(opus.application))
+                            return null;
+                        options.application = opus.application;
+                    }
+                    /* opus.signal is only a hint, and FFmpeg's libopus wrapper
+                     * has no option for it, so it's ignored, not refused. */
                     if (typeof opus.format === "string") {
                         // ogg bitstream is not supported
                         if (opus.format !== "opus") return null;

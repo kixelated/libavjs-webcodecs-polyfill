@@ -98,6 +98,9 @@ video codecs AV1 (`"av01"`), VP9 (`"vp09"`), and VP8 (`"vp8"`). The
 `webm-vp9` variant, which LibAVJS-WebCodecs-Polyfill uses if no libav.js is
 loaded, supports FLAC, Opus, VP8, and VP9.
 
+When encoding Opus, `opus.application` is honored. `opus.signal` is accepted but
+ignored, as FFmpeg's libopus wrapper has no option for it.
+
 FFmpeg supports many codecs, and it's generally easy to add new codecs to
 libav.js and LibAVJS-WebCodecs-Polyfill. However, there are no plans to add any
 codecs by the Misanthropic Patent Extortion Gang (MPEG), so all useful codecs
